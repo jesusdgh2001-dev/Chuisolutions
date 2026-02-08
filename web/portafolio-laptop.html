@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animación iPhone Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body { overflow: hidden; background: transparent; }
+        :root {
+            --hand-x: 16;
+            --hand-y: 5;
+            --hand-scale: 2.35;
+            --hand-rotate: -5;
+            --phone-opacity: 1;
+        }
+
+        .iphone-chassis {
+            box-shadow:
+                0 0 0 2px #444,
+                inset 0 0 0 2px #000,
+                0 20px 50px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            opacity: var(--phone-opacity);
+        }
+
+        .btn-side {
+            position: absolute;
+            background: #1a1a1a;
+            border-radius: 4px;
+            box-shadow: inset 1px 0 2px rgba(255,255,255,0.1);
+            z-index: 5;
+        }
+        .btn-volume-up { top: 100px; left: -3px; width: 3px; height: 35px; }
+        .btn-volume-down { top: 145px; left: -3px; width: 3px; height: 35px; }
+        .btn-power {
+            top: 120px;
+            right: -3px;
+            width: 3px;
+            height: 50px;
+            cursor: pointer;
+            background: #2563eb;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.7);
+        }
+
+        .power-click-area {
+            position: absolute;
+            top: 110px;
+            right: -30px;
+            width: 60px;
+            height: 70px;
+            z-index: 50;
+            cursor: pointer;
+        }
+        .power-hint {
+            position: absolute;
+            top: 128px;
+            right: -140px;
+            background: rgba(37, 99, 235, 0.95);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .power-hint.hidden {
+            opacity: 0;
+            transform: translateX(6px);
+        }
+
+        .screen {
+            background-color: #080808;
+            transition: opacity 0.4s ease-out;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            border-radius: 35px;
+            opacity: 1;
+        }
+
+        .screen-off {
+            background-color: #050505;
+        }
+
+        .notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85px;
+            height: 24px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 20;
+        }
+
+        .hand-image-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+                       translate(calc(var(--hand-x) * 1px), calc(var(--hand-y) * 1px))
+                       scale(var(--hand-scale))
+                       rotate(calc(var(--hand-rotate) * 1deg));
+            width: 500px;
+            max-width: none;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hand-img {
+            width: 100%;
+            height: auto;
+            opacity: 1;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .boot-screen,
+        .contact-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .boot-screen.active,
+        .contact-screen.active {
+            opacity: 1;
+        }
+        .boot-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+        .boot-bar {
+            width: 70%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        .boot-bar span {
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: #3b82f6;
+            transition: width 3s linear;
+        }
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 240px;
+        }
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+            text-decoration: none;
+        }
+        .contact-btn img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 640px) {
+            .hand-image-container {
+                display: none;
+            }
+
+            .iphone-chassis {
+                transform: scale(0.85);
+                margin: 0 auto;
+            }
+
+            .relative.w-\[300px\] {
+                width: 100% !important;
+                height: 100vh !important;
+                transform: scale(1) !important;
+            }
+
+            .power-hint {
+                right: 50px;
+                top: 10px;
+                background: rgba(37, 99, 235, 1);
+                z-index: 100;
+            }
+        }
+    </style>
+</head>
+<body class="bg-transparent flex items-center justify-center min-h-screen font-sans">
+
+    <div class="relative w-[300px] h-[600px] scale-[0.75] sm:scale-100 flex items-center justify-center">
+
+        <div class="hand-image-container">
+            <img
+                id="userHandImage"
+                src="/assets/assets/manosinfondo.png"
+                onerror="this.src='https://png.pngtree.com/png-vector/20230415/ourmid/pngtree-hand-holding-phone-isolated-on-transparent-vector-png-image_6706917.png'; this.style.transform='scale(1.2) translate(20px, 40px)'"
+                alt="Mano sosteniendo celular"
+                class="hand-img"
+            >
+        </div>
+
+        <div class="iphone-chassis relative w-[280px] h-[580px] bg-[#121212] rounded-[48px] p-3 z-10 border-[6px] border-[#2a2a2a]">
+
+            <div class="btn-side btn-volume-up"></div>
+            <div class="btn-side btn-volume-down"></div>
+            <div class="btn-side btn-power"></div>
+            <div class="power-hint" id="powerHint">Presiona encendido</div>
+
+            <div class="power-click-area" id="powerBtn" title="Toca aquí para encender"></div>
+
+            <div id="screen" class="screen relative screen-off">
+                <div class="notch"></div>
+
+                <div class="boot-screen" id="bootScreen">
+                    <img src="/assets/assets/logo.png" alt="Chui Solutions" class="boot-logo">
+                    <div class="boot-bar"><span id="bootProgress"></span></div>
+                </div>
+
+                <div class="contact-screen" id="contactScreen">
+                    <h2 class="text-white text-xl font-bold mb-4">Contáctanos</h2>
+                    <div class="contact-buttons">
+                        <a class="contact-btn" style="background:#25D366;" href="https://wa.me/584124338810" target="_blank" rel="noopener">
+                            <img src="/assets/assets/whatsapp.png" alt="WhatsApp">
+                            WhatsApp
+                        </a>
+                        <a class="contact-btn" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);" href="https://www.instagram.com/chuisolutions?igsh=MWlqNHhkeWlwbmI4cQ==" target="_blank" rel="noopener">
+                            <img src="/assets/assets/instagram.png" alt="Instagram">
+                            Instagram
+                        </a>
+                        <a class="contact-btn" style="background:#3b82f6;" href="mailto:Manitostrabajo@gmail.com">
+                            <img src="/assets/assets/gmail.png" alt="Correo">
+                            Correo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const powerBtn = document.getElementById('powerBtn');
+        const screen = document.getElementById('screen');
+        const bootScreen = document.getElementById('bootScreen');
+        const contactScreen = document.getElementById('contactScreen');
+        const bootProgress = document.getElementById('bootProgress');
+        const powerHint = document.getElementById('powerHint');
+
+        let isOn = false;
+        let booting = false;
+
+        function resetScreen() {
+            bootScreen.classList.remove('active');
+            contactScreen.classList.remove('active');
+            bootProgress.style.width = '0%';
+            screen.classList.add('screen-off');
+        }
+
+        function startBoot() {
+            booting = true;
+            screen.classList.remove('screen-off');
+            bootScreen.classList.add('active');
+            bootProgress.style.width = '100%';
+
+            setTimeout(() => {
+                bootScreen.classList.remove('active');
+                contactScreen.classList.add('active');
+                booting = false;
+            }, 3000);
+        }
+
+        powerBtn.addEventListener('click', () => {
+            if (!isOn) {
+                isOn = true;
+                startBoot();
+                if (powerHint) powerHint.classList.add('hidden');
+                return;
+            }
+
+            if (booting) return;
+
+            isOn = false;
+            resetScreen();
+        });
+
+        resetScreen();
+    </script>
+</body>
+</html>

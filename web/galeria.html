@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Holográfica 3D Corregida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-core: #ff6600;
+            --color-plasma: #ffcc00;
+            --color-spark: #ffffff;
+            --holo-color: #00f3ff;
+            --holo-alpha: rgba(0, 243, 255, 0.2);
+        }
+
+        body, html {
+            background-color: transparent;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scene {
+            width: 600px;
+            height: 600px;
+            perspective: 1500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .hologram-container {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .holo-logo-wrapper {
+            position: relative;
+            width: 100%;
+            height: auto;
+            animation: holo-float 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .holo-logo {
+            width: 160px;
+            height: auto;
+            filter: drop-shadow(0 0 10px var(--holo-color)) drop-shadow(0 0 5px var(--holo-color));
+            opacity: 0.9;
+        }
+
+        .holo-logo-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -10%; left: -10%; width: 120%; height: 120%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 243, 255, 0.15) 51%);
+            background-size: 100% 4px;
+            animation: holo-scan 2s linear infinite;
+            pointer-events: none;
+        }
+
+        .carousel {
+            width: 220px;
+            height: 275px;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: grab;
+        }
+
+        .carousel:active {
+            cursor: grabbing;
+        }
+
+        @keyframes electric-surge {
+            0%, 100% { border-color: var(--color-core); box-shadow: 0 0 8px var(--color-core); }
+            5% { border-color: var(--color-plasma); box-shadow: 0 0 20px var(--color-plasma); }
+            10% { border-color: var(--color-core); box-shadow: 0 0 8px var(--color-core); }
+        }
+
+        .carousel__item {
+            position: absolute;
+            width: 220px;
+            height: 275px;
+            left: 0;
+            top: 0;
+            border: 2px solid var(--color-core);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            backface-visibility: visible;
+            user-select: none;
+            animation: electric-surge 4s infinite;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        @keyframes holo-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes holo-scan {
+            from { background-position: 0 0; }
+            to { background-position: 0 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene" id="scene">
+        <div class="hologram-container">
+            <div class="holo-logo-wrapper">
+                <img src="/assets/assets/logo.png" alt="Holograma Logo" class="holo-logo">
+            </div>
+        </div>
+
+        <div class="carousel" id="carousel"></div>
+    </div>
+
+    <script>
+        const carousel = document.getElementById('carousel');
+        const scene = document.getElementById('scene');
+
+        const images = [
+            '/assets/assets/galeria/galeria1.png',
+            '/assets/assets/galeria/galeria2.png',
+            '/assets/assets/galeria/galeria3.png',
+            '/assets/assets/galeria/galeria4.png',
+            '/assets/assets/galeria/galeria5.png'
+        ];
+
+        const itemCount = images.length;
+        const theta = 360 / itemCount;
+        
+        let radius = window.innerWidth < 640 ? 140 : 280;
+
+        let rotationDegrees = 0;
+        let isDragging = false;
+        let startX = 0;
+        let currentRotation = 0;
+
+        function init() {
+            carousel.innerHTML = '';
+            
+            images.forEach((src, idx) => {
+                const item = document.createElement('div');
+                item.className = 'carousel__item';
+
+                if (window.innerWidth < 640) {
+                    item.style.width = '140px';
+                    item.style.height = '180px';
+                    item.style.left = '40px';
+                }
+
+                const angle = theta * idx;
+                item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'img-container';
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `Foto ${idx + 1}`;
+                img.ondragstart = (e) => e.preventDefault();
+
+                imgContainer.appendChild(img);
+                item.appendChild(imgContainer);
+                carousel.appendChild(item);
+            });
+        }
+
+        function updateRotation() {
+            carousel.style.transform = `translateZ(0px) rotateX(-5deg) rotateY(${rotationDegrees}deg)`;
+        }
+
+        const handleStart = (x) => {
+            isDragging = true;
+            startX = x;
+            currentRotation = rotationDegrees;
+            carousel.style.transition = 'none';
+        };
+
+        const handleMove = (x) => {
+            if (!isDragging) return;
+            const deltaX = x - startX;
+            const sensitivity = window.innerWidth < 640 ? 0.5 : 0.25;
+            rotationDegrees = currentRotation + (deltaX * sensitivity);
+            updateRotation();
+        };
+
+        const handleEnd = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            carousel.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+            rotationDegrees = Math.round(rotationDegrees / theta) * theta;
+            updateRotation();
+        };
+
+        window.addEventListener('mousedown', (e) => handleStart(e.clientX));
+        window.addEventListener('mousemove', (e) => handleMove(e.clientX));
+        window.addEventListener('mouseup', handleEnd);
+
+        window.addEventListener('touchstart', (e) => handleStart(e.touches[0].clientX));
+        window.addEventListener('touchmove', (e) => handleMove(e.touches[0].clientX));
+        window.addEventListener('touchend', handleEnd);
+
+        window.addEventListener('resize', () => {
+            radius = window.innerWidth < 640 ? 140 : 280;
+            init();
+        });
+
+        window.onload = () => {
+            init();
+            updateRotation();
+            
+            setInterval(() => {
+                if (!isDragging) {
+                    rotationDegrees -= 0.2;
+                    updateRotation();
+                }
+            }, 30);
+        };
+    </script>
+</body>
+</html>

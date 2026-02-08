@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Desarrollo de Aplicaciones Móviles | Chui Solutions</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#f27f0d",
+              secondary: "#1c140d",
+              "background-light": "#f8f7f5",
+              "background-dark": "#221910",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .contact-phone {
+        width: min(400px, 92vw);
+        max-height: 80vh;
+      }
+      .contact-screen {
+        padding: 40px 22px 28px;
+      }
+      .contact-buttons {
+        gap: 12px;
+      }
+      .contact-btn {
+        font-size: 0.95rem;
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      @media (max-width: 768px) {
+        .contact-phone {
+          width: min(420px, 94vw);
+          max-height: none;
+          aspect-ratio: auto;
+          border-width: 0;
+          border-radius: 18px;
+          box-shadow: none;
+        }
+        .contact-screen {
+          padding: 20px 16px 16px;
+        }
+        .contact-buttons {
+          gap: 8px;
+        }
+        .contact-btn {
+          height: 48px;
+          font-size: 0.85rem;
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        .contact-body {
+          overflow-y: auto;
+        }
+        .contact-phone .contact-status,
+        .contact-phone .contact-notch {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-secondary dark:text-white transition-colors duration-300"
+  >
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+      <header
+        class="sticky top-0 z-50 w-full border-b border-solid border-[#e8dbce] bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md"
+      >
+        <div
+          class="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-4 lg:px-20"
+        >
+          <a class="flex items-center gap-3" href="index.html" aria-label="Ir a inicio">
+            <img
+              src="/assets/assets/logo.png"
+              alt="Chui Solutions"
+              class="h-10 w-10 object-contain"
+            />
+            <h2 class="text-xl font-bold tracking-tight text-secondary dark:text-white">
+              Chui Solutions
+            </h2>
+          </a>
+          <div class="flex items-center gap-4">
+            <a
+              class="flex items-center justify-center rounded-lg bg-primary px-5 py-2 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+              href="#"
+              data-contact-open
+            >
+              Cotizar Proyecto
+            </a>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1">
+        <section class="mx-auto max-w-[1280px] px-6 py-12 lg:px-20 lg:py-20">
+          <div class="@container">
+            <div class="flex flex-col gap-10 lg:flex-row lg:items-center">
+              <div class="flex flex-1 flex-col gap-6 lg:max-w-[600px]">
+                <div class="flex flex-col gap-4">
+                  <h1
+                    class="text-4xl font-black leading-tight tracking-tight text-secondary dark:text-white md:text-5xl lg:text-6xl"
+                  >
+                    Desarrollo de <span class="text-primary">Aplicaciones Móviles</span>
+                  </h1>
+                  <p class="text-lg leading-relaxed text-secondary/70 dark:text-white/70">
+                    Creamos aplicaciones móviles que no solo se ven bien, sino que funcionan, escalan y
+                    generan valor real. Desarrollamos soluciones personalizadas para startups,
+                    emprendedores y empresas con los más altos estándares tecnológicos.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                  <button
+                    class="flex items-center justify-center rounded-lg bg-primary px-8 py-4 text-base font-bold text-white shadow-xl transition-all hover:bg-primary/90"
+                  >
+                    Ver portafolio
+                  </button>
+                  <a
+                    class="flex items-center justify-center rounded-lg border-2 border-primary/20 bg-transparent px-8 py-4 text-base font-bold text-primary transition-all hover:bg-primary/5"
+                    href="#"
+                    data-contact-open
+                  >
+                    Consultar ahora
+                  </a>
+                </div>
+              </div>
+              <div class="flex-1">
+                <div
+                  class="relative aspect-video w-full overflow-hidden rounded-xl bg-primary/10 shadow-2xl transition-transform hover:scale-[1.02]"
+                >
+                  <div
+                    class="absolute inset-0 bg-cover bg-center"
+                    data-alt="High-end smartphone showing a clean application interface design"
+                    style='background-image: url("/assets/assets/principalmovil.png");'
+                  ></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="mx-auto max-w-[1280px] px-6 lg:px-20">
+          <div class="flex items-center gap-4 py-8">
+            <div class="h-[2px] w-12 bg-primary"></div>
+            <h2 class="text-2xl font-bold tracking-tight md:text-3xl">
+              Excelencia en cada píxel
+            </h2>
+          </div>
+        </div>
+        <section class="mx-auto max-w-[1280px] px-6 pb-20 lg:px-20">
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div
+              class="group flex flex-col overflow-hidden rounded-xl border border-[#e8dbce] bg-white dark:bg-background-dark/50 shadow-sm transition-all hover:shadow-xl"
+            >
+              <div class="relative h-64 w-full overflow-hidden bg-background-light">
+                <div
+                  class="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-500 group-hover:scale-110"
+                >
+                  <div
+                    class="h-full w-full rounded-t-3xl border-4 border-secondary/5 bg-cover bg-top shadow-2xl"
+                    data-alt="Modern UI design mockup for mobile dashboard"
+                    style='background-image: url("/assets/assets/Disenomoderno.png");'
+                  ></div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span class="material-symbols-outlined text-3xl">palette</span>
+                </div>
+                <h3 class="text-xl font-bold text-secondary dark:text-white">
+                  Diseño moderno y atractivo
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-secondary/60 dark:text-white/60">
+                  Enfoque en UI/UX intuitivo y estético para retener usuarios. Creamos experiencias que
+                  enamoran a primera vista y facilitan la navegación.
+                </p>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col overflow-hidden rounded-xl border border-[#e8dbce] bg-white dark:bg-background-dark/50 shadow-sm transition-all hover:shadow-xl"
+            >
+              <div class="relative h-64 w-full overflow-hidden bg-background-light">
+                <div
+                  class="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-500 group-hover:scale-110"
+                >
+                  <div
+                    class="h-full w-full rounded-t-3xl border-4 border-secondary/5 bg-cover bg-center shadow-2xl"
+                    data-alt="Analytics dashboard showing fast performance metrics"
+                    style='background-image: url("/assets/assets/Appsrapidas.png");'
+                  ></div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span class="material-symbols-outlined text-3xl">bolt</span>
+                </div>
+                <h3 class="text-xl font-bold text-secondary dark:text-white">
+                  Apps rápidas y optimizadas
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-secondary/60 dark:text-white/60">
+                  Código de alto rendimiento para una experiencia fluida. Optimizamos cada recurso
+                  para asegurar que tu app vuele en cualquier dispositivo.
+                </p>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col overflow-hidden rounded-xl border border-[#e8dbce] bg-white dark:bg-background-dark/50 shadow-sm transition-all hover:shadow-xl"
+            >
+              <div class="relative h-64 w-full overflow-hidden bg-background-light">
+                <div
+                  class="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-500 group-hover:scale-110"
+                >
+                  <div
+                    class="h-full w-full rounded-t-3xl border-4 border-secondary/5 bg-cover bg-center shadow-2xl"
+                    data-alt="iOS and Android phones side by side showing cross platform compatibility"
+                    style='background-image: url("/assets/assets/appmultiplataforma.png");'
+                  ></div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span class="material-symbols-outlined text-3xl">devices</span>
+                </div>
+                <h3 class="text-xl font-bold text-secondary dark:text-white">
+                  Compatible con Android y iOS
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-secondary/60 dark:text-white/60">
+                  Soluciones nativas e híbridas para llegar a todo el mercado. Un solo código o
+                  desarrollo específico para maximizar tu alcance.
+                </p>
+              </div>
+            </div>
+            <div
+              class="group flex flex-col overflow-hidden rounded-xl border border-[#e8dbce] bg-white dark:bg-background-dark/50 shadow-sm transition-all hover:shadow-xl"
+            >
+              <div class="relative h-64 w-full overflow-hidden bg-background-light">
+                <div
+                  class="absolute inset-0 flex items-center justify-center p-8 transition-transform duration-500 group-hover:scale-110"
+                >
+                  <div
+                    class="h-full w-full rounded-t-3xl border-4 border-secondary/5 bg-cover bg-center shadow-2xl"
+                    data-alt="Custom mobile application with complex data charts and features"
+                    style='background-image: url("/assets/assets/appamedida.png");'
+                  ></div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span class="material-symbols-outlined text-3xl">settings_suggest</span>
+                </div>
+                <h3 class="text-xl font-bold text-secondary dark:text-white">
+                  Desarrollo 100% a medida
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-secondary/60 dark:text-white/60">
+                  Funcionalidades complejas diseñadas para retos específicos. Mapas, integraciones de
+                  API personalizadas y flujos únicos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="bg-white py-20 dark:bg-background-dark/30">
+          <div class="mx-auto max-w-[1280px] px-6 lg:px-20">
+            <div class="flex flex-col gap-10 @container">
+              <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div class="flex flex-col gap-4">
+                  <h2 class="text-3xl font-black tracking-tight text-secondary dark:text-white md:text-4xl">
+                    Nuestras Capacidades
+                  </h2>
+                  <p class="max-w-[720px] text-lg text-secondary/70 dark:text-white/70">
+                    Potenciamos tu negocio con tecnología de punta y procesos ágiles desde la
+                    concepción hasta el lanzamiento.
+                  </p>
+                </div>
+                <a
+                  class="flex w-fit items-center justify-center rounded-lg bg-primary px-8 py-3 text-base font-bold text-white shadow-lg"
+                  href="#"
+                  data-contact-open
+                >
+                  Hablar con un experto
+                </a>
+              </div>
+              <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                <div
+                  class="flex flex-col gap-4 rounded-xl border border-[#e8dbce] p-8 transition-colors hover:border-primary/50"
+                >
+                  <span class="material-symbols-outlined text-4xl text-primary">lightbulb</span>
+                  <h3 class="text-lg font-bold">Estrategia Digital</h3>
+                  <p class="text-sm text-secondary/60 dark:text-white/60">
+                    Planificamos el camino al éxito de tu producto, analizando mercado y competencia.
+                  </p>
+                </div>
+                <div
+                  class="flex flex-col gap-4 rounded-xl border border-[#e8dbce] p-8 transition-colors hover:border-primary/50"
+                >
+                  <span class="material-symbols-outlined text-4xl text-primary">verified_user</span>
+                  <h3 class="text-lg font-bold">Pruebas QA</h3>
+                  <p class="text-sm text-secondary/60 dark:text-white/60">
+                    Garantizamos la estabilidad y seguridad de tu app con procesos rigurosos de
+                    testing.
+                  </p>
+                </div>
+                <div
+                  class="flex flex-col gap-4 rounded-xl border border-[#e8dbce] p-8 transition-colors hover:border-primary/50"
+                >
+                  <span class="material-symbols-outlined text-4xl text-primary">support_agent</span>
+                  <h3 class="text-lg font-bold">Soporte Continuo</h3>
+                  <p class="text-sm text-secondary/60 dark:text-white/60">
+                    Acompañamos el crecimiento de tu plataforma 24/7 para que nunca dejes de operar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="border-t border-[#e8dbce] bg-background-light py-12 dark:bg-background-dark">
+        <div class="mx-auto max-w-[1280px] px-6 lg:px-20">
+          <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
+            <a class="flex items-center gap-3" href="index.html" aria-label="Ir a inicio">
+              <img
+                src="/assets/assets/logo.png"
+                alt="Chui Solutions"
+                class="h-8 w-8 object-contain"
+              />
+              <h2 class="text-lg font-bold">Chui Solutions</h2>
+            </a>
+            <div class="flex gap-6 text-sm text-secondary/60 dark:text-white/60">
+              <a class="hover:text-primary" href="#">Términos</a>
+              <a class="hover:text-primary" href="#">Privacidad</a>
+              <a class="hover:text-primary" href="#" data-contact-open>Contacto</a>
+            </div>
+            <p class="text-xs text-secondary/40 dark:text-white/40">
+              © 2024 Chui Solutions. Todos los derechos reservados.
+            </p>
+          </div>
+        </div>
+      </footer>
+      <div class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm" id="contact-modal" aria-hidden="true">
+        <div class="relative w-full max-w-[420px]">
+          <button class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-white text-slate-700 shadow-lg flex items-center justify-center" type="button" data-contact-close aria-label="Cerrar">✕</button>
+          <div class="relative z-10 w-full group">
+            <div class="absolute -inset-2 bg-gradient-to-r from-gray-200 to-gray-300 rounded-[3rem] blur-xl opacity-60"></div>
+            <div class="relative bg-white border-[12px] border-[#d1d5db] rounded-[3.5rem] shadow-2xl overflow-hidden aspect-[9/19.5] contact-phone">
+              <div class="w-full h-8 flex justify-between items-center px-8 pt-4 contact-status">
+                <span class="text-[10px] font-bold">9:41</span>
+                <div class="flex gap-1 items-center">
+                  <span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+                  <span class="material-symbols-outlined text-sm">wifi</span>
+                  <span class="material-symbols-outlined text-sm">battery_full</span>
+                </div>
+              </div>
+              <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-7 bg-black rounded-full contact-notch"></div>
+              <div class="flex flex-col h-full contact-screen contact-body">
+                <div class="text-center mb-6">
+                  <h1 class="text-[#111618] tracking-light text-2xl font-bold leading-tight pt-6">Contáctanos</h1>
+                  <p class="text-[#111618]/70 text-sm font-normal leading-normal mt-2 px-2">Elige tu medio preferido para contactar a nuestro equipo de expertos.</p>
+                </div>
+                <div class="flex flex-col contact-buttons mt-auto">
+                  <a class="flex items-center gap-3 w-full cursor-pointer overflow-hidden rounded-xl h-14 contact-btn bg-[#25D366] text-white font-bold leading-normal shadow-lg transition-transform active:scale-95" href="https://wa.me/584124338810" target="_blank" rel="noopener">
+                    <img alt="WhatsApp" class="h-6 w-6" src="/assets/assets/whatsapp.png"/>
+                    <span class="truncate">WhatsApp</span>
+                    <span class="ml-auto material-symbols-outlined text-sm opacity-70">arrow_forward_ios</span>
+                  </a>
+                  <a class="flex items-center gap-3 w-full cursor-pointer overflow-hidden rounded-xl h-14 contact-btn bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white font-bold leading-normal shadow-lg transition-transform active:scale-95" href="https://www.instagram.com/chuisolutions?igsh=MWlqNHhkeWlwbmI4cQ==" target="_blank" rel="noopener">
+                    <img alt="Instagram" class="h-6 w-6" src="/assets/assets/instagram.png"/>
+                    <span class="truncate">Instagram</span>
+                    <span class="ml-auto material-symbols-outlined text-sm opacity-70">arrow_forward_ios</span>
+                  </a>
+                  <a class="flex items-center gap-3 w-full cursor-pointer overflow-hidden rounded-xl h-14 contact-btn bg-primary text-white font-bold leading-normal shadow-lg transition-transform active:scale-95" href="mailto:Manitostrabajo@gmail.com">
+                    <img alt="Correo" class="h-6 w-6" src="/assets/assets/gmail.png"/>
+                    <span class="truncate">Correo Electrónico</span>
+                    <span class="ml-auto material-symbols-outlined text-sm opacity-70">arrow_forward_ios</span>
+                  </a>
+                </div>
+                <div class="mt-8 flex justify-center">
+                  <div class="w-24 h-1 bg-gray-300 rounded-full"></div>
+                </div>
+                <div class="flex px-4 py-3 justify-center mt-2">
+                  <button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-[#111618] text-sm font-bold leading-normal tracking-[0.015em]" type="button" data-contact-close>
+                    <span class="truncate">Cerrar Diálogo</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const modal = document.getElementById("contact-modal");
+        if (!modal) return;
+        const openers = document.querySelectorAll("[data-contact-open]");
+        const closers = modal.querySelectorAll("[data-contact-close]");
+
+        function openModal(e) {
+          if (e) e.preventDefault();
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeModal() {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          modal.setAttribute("aria-hidden", "true");
+        }
+
+        openers.forEach((el) => el.addEventListener("click", openModal));
+        closers.forEach((el) => el.addEventListener("click", closeModal));
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeModal();
+        });
+      })();
+    </script>
+  </body>
+</html>

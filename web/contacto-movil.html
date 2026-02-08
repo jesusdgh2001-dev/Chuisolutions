@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#25aff4",
+            "background-light": "#f5f7f8",
+            "background-dark": "#101c22",
+          },
+          fontFamily: {
+            display: ["Space Grotesk"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+  <title>Contacto | Chui Solutions</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+  <div class="layout-container flex flex-col">
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#f0f3f5] dark:border-gray-800 px-10 py-3 bg-white dark:bg-background-dark">
+      <a class="flex items-center gap-4 text-[#111618] dark:text-white" href="index.html" aria-label="Ir a inicio">
+        <img alt="Chui Solutions" class="size-6" src="/assets/assets/logo.png"/>
+        <h2 class="text-[#111618] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Chui Solutions</h2>
+      </a>
+      <div class="flex flex-1 justify-end gap-8">
+        <div class="hidden md:flex items-center gap-9">
+          <a class="text-[#111618] dark:text-gray-300 text-sm font-medium leading-normal" href="index.html">Inicio</a>
+          <a class="text-[#111618] dark:text-gray-300 text-sm font-medium leading-normal" href="index.html#servicios">Servicios</a>
+          <a class="text-[#111618] dark:text-gray-300 text-sm font-medium leading-normal" href="index.html#servicios">Nosotros</a>
+          <a class="text-[#111618] dark:text-gray-300 text-sm font-medium leading-normal" href="contacto-movil.html">Contacto</a>
+        </div>
+        <a class="flex min-w-[100px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]" href="index.html#contacto">
+          <span class="truncate text-white">Comenzar</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main class="flex flex-col items-center justify-center py-12 px-4 min-h-[calc(100vh-64px)] relative">
+    <div class="absolute inset-0 bg-black/5 dark:bg-black/20 backdrop-blur-sm z-0"></div>
+    <div class="relative z-10 w-full max-w-[380px] group">
+      <div class="absolute -inset-2 bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 rounded-[3rem] blur-xl opacity-50 group-hover:opacity-75 transition duration-1000"></div>
+      <div class="relative bg-white dark:bg-[#1a262c] border-[12px] border-[#d1d5db] dark:border-[#374151] rounded-[3.5rem] shadow-2xl overflow-hidden aspect-[9/19.5]">
+        <div class="w-full h-8 flex justify-between items-center px-8 pt-4">
+          <span class="text-[10px] font-bold dark:text-white">9:41</span>
+          <div class="flex gap-1 items-center">
+            <span class="material-symbols-outlined text-sm dark:text-white">signal_cellular_alt</span>
+            <span class="material-symbols-outlined text-sm dark:text-white">wifi</span>
+            <span class="material-symbols-outlined text-sm dark:text-white">battery_full</span>
+          </div>
+        </div>
+        <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-7 bg-black rounded-full"></div>
+        <div class="flex flex-col h-full px-6 pt-12 pb-10">
+          <div class="text-center mb-8">
+            <h1 class="text-[#111618] dark:text-white tracking-light text-2xl font-bold leading-tight pt-6">Contáctanos</h1>
+            <p class="text-[#111618]/70 dark:text-gray-400 text-sm font-normal leading-normal mt-2 px-2">Elige tu medio preferido para contactar a nuestro equipo de expertos.</p>
+          </div>
+          <div class="flex flex-col gap-4 mt-auto">
+            <a class="flex items-center gap-3 w-full cursor-pointer overflow-hidden rounded-xl h-14 px-5 bg-[#25D366] text-white text-base font-bold leading-normal shadow-lg transition-transform active:scale-95" href="https://wa.me/584124338810" target="_blank" rel="noopener">
+              <img alt="WhatsApp" class="h-6 w-6" src="/assets/assets/whatsapp.png"/>
+              <span class="truncate">WhatsApp</span>
+              <span class="ml-auto material-symbols-outlined text-sm opacity-70">arrow_forward_ios</span>
+            </a>
+            <a class="flex items-center gap-3 w-full cursor-pointer overflow-hidden rounded-xl h-14 px-5 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white text-base font-bold leading-normal shadow-lg transition-transform active:scale-95" href="https://www.instagram.com/chuisolutions?igsh=MWlqNHhkeWlwbmI4cQ==" target="_blank" rel="noopener">
+              <img alt="Instagram" class="h-6 w-6" src="/assets/assets/instagram.png"/>
+              <span class="truncate">Instagram</span>
+              <span class="ml-auto material-symbols-outlined text-sm opacity-70">arrow_forward_ios</span>
+            </a>
+            <a class="flex items-center gap-3 w-full cursor-pointer overflow-hidden rounded-xl h-14 px-5 bg-primary text-white text-base font-bold leading-normal shadow-lg transition-transform active:scale-95" href="mailto:Manitostrabajo@gmail.com">
+              <img alt="Correo" class="h-6 w-6" src="/assets/assets/gmail.png"/>
+              <span class="truncate">Correo Electrónico</span>
+              <span class="ml-auto material-symbols-outlined text-sm opacity-70">arrow_forward_ios</span>
+            </a>
+          </div>
+          <div class="mt-12 flex justify-center">
+            <div class="w-24 h-1 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
+          </div>
+          <div class="flex px-4 py-3 justify-center mt-2">
+            <a class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-[#111618] dark:text-gray-400 text-sm font-bold leading-normal tracking-[0.015em]" href="index.html">
+              <span class="truncate">Cerrar Diálogo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="fixed bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-gray-100 to-transparent dark:from-gray-900 -z-10"></div>
+  <div class="fixed top-20 right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+  <div class="fixed bottom-20 left-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+</body>
+</html>
